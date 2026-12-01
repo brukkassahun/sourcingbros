@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Mail, Phone, MessageCircle, MapPin, Clock, Send, Check } from "lucide-react";
+import { Mail, Phone, MessageCircle, MapPin, Clock, Send, Check, QrCode } from "lucide-react";
 import { site, whatsappLink } from "@/lib/site";
 import { SEO } from "@/lib/seo";
 import { BreadcrumbSchema } from "@/components/StructuredData";
@@ -129,6 +129,30 @@ export default function ContactPage() {
                     <h3 className="font-sans text-sm font-bold text-navy">Business Hours</h3>
                     <p className="text-sm text-muted">Mon–Sat, 9:00–18:00 (GMT+8)</p>
                     <p className="text-xs text-muted">WhatsApp monitored outside hours</p>
+                  </div>
+                </div>
+
+                {/* WeChat QR */}
+                <div className="rounded-2xl border border-gold/30 bg-gradient-to-br from-white to-gold/5 p-5">
+                  <div className="flex items-center gap-4">
+                    <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-navy text-gold">
+                      <QrCode className="h-6 w-6" strokeWidth={1.5} />
+                    </div>
+                    <div>
+                      <h3 className="font-sans text-sm font-bold text-navy">WeChat</h3>
+                      <p className="text-sm text-muted">{site.wechat}</p>
+                      <p className="mt-0.5 text-[11px] font-bold uppercase tracking-wider text-gold">Scan to add us</p>
+                    </div>
+                  </div>
+                  <div className="mt-4 flex justify-center">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src="/wechat-qr.jpg"
+                      alt="Scan this QR code to add SourcingBros on WeChat"
+                      width={180}
+                      height={180}
+                      className="rounded-xl border border-line"
+                    />
                   </div>
                 </div>
               </div>
