@@ -4,8 +4,8 @@ export const site = {
   tagline: "Your Direct Factory Sourcing Partner in China",
   description:
     "SourcingBros connects global buyers directly to Chinese factories. We source vehicles, auto parts, car wraps, electronics, and custom-manufactured products — with quality inspection, logistics, and export handled end-to-end.",
-  phone: "+86 153 6580 6070",
-  whatsapp: "8615365806070",
+  phone: "+86 133 8026 2534",
+  whatsapp: "8613380262534",
   wechat: "SOURCINGBROS",
   email: "contact@sourcingbros.com",
   location: "Guangzhou, China",
