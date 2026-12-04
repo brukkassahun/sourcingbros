@@ -38,8 +38,9 @@ import { batch8 } from "@/lib/articles-data/batch8";
 import { batch9 } from "@/lib/articles-data/batch9";
 import { batch10 } from "@/lib/articles-data/batch10";
 import { batch11 } from "@/lib/articles-data/batch11";
+import { batch12 } from "@/lib/articles-data/batch12";
 
-export const articles: Article[] = [...batch1, ...batch2, ...batch3, ...batch4, ...batch5, ...batch6, ...batch7, ...batch8, ...batch9, ...batch10, ...batch11];
+export const articles: Article[] = [...batch1, ...batch2, ...batch3, ...batch4, ...batch5, ...batch6, ...batch7, ...batch8, ...batch9, ...batch10, ...batch11, ...batch12];
 
 export function getArticleSlugs(): string[] {
   return articles.map((a) => a.slug);

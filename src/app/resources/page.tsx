@@ -1,11 +1,13 @@
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowRight, Clock } from "lucide-react";
+import { ArrowRight, Clock, ChevronLeft, ChevronRight } from "lucide-react";
 import { SEO } from "@/lib/seo";
 import { whatsappLink } from "@/lib/site";
 import { articles, getCategories } from "@/lib/articles";
 import Reveal from "@/components/Reveal";
 import { BreadcrumbSchema } from "@/components/StructuredData";
+
+const ARTICLES_PER_PAGE = 12;
 
 export const metadata = {
   title: SEO.pages.resources.title,
@@ -31,7 +33,31 @@ export const metadata = {
   },
 };
 
-export default function ResourcesPage() {
+export default function ResourcesPage({
+  searchParams,
+}: {
+  searchParams: { page?: string };
+}) {
+  const currentPage = Math.max(1, parseInt(searchParams.page || "1", 10) || 1);
+  const totalPages = Math.ceil(articles.length / ARTICLES_PER_PAGE);
+  const page = Math.min(currentPage, totalPages);
+  const start = (page - 1) * ARTICLES_PER_PAGE;
+  const pageArticles = articles.slice(start, start + ARTICLES_PER_PAGE);
+
+  const pageNumbers: (number | "...")[] = [];
+  const maxVisible = 5;
+  if (totalPages <= maxVisible + 2) {
+    for (let i = 1; i <= totalPages; i++) pageNumbers.push(i);
+  } else {
+    pageNumbers.push(1);
+    if (page > 3) pageNumbers.push("...");
+    const startNum = Math.max(2, page - 1);
+    const endNum = Math.min(totalPages - 1, page + 1);
+    for (let i = startNum; i <= endNum; i++) pageNumbers.push(i);
+    if (page < totalPages - 2) pageNumbers.push("...");
+    pageNumbers.push(totalPages);
+  }
+
   return (
     <>
       <BreadcrumbSchema items={[
@@ -54,6 +80,9 @@ export default function ResourcesPage() {
             prices, ensuring quality, handling shipping, and avoiding common mistakes. Free resources
             for global importers and businesses.
           </p>
+          <p className="mt-3 font-sans text-[11px] font-bold uppercase tracking-wider text-white/40">
+            {articles.length} articles · Updated regularly
+          </p>
         </div>
       </section>
 
@@ -73,7 +102,7 @@ export default function ResourcesPage() {
           </div>
 
           <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {articles.map((article, i) => (
+            {pageArticles.map((article, i) => (
               <Reveal key={article.slug} delay={(i % 3) * 100}>
                 <Link
                   href={`/resources/${article.slug}`}
@@ -108,6 +137,71 @@ export default function ResourcesPage() {
               </Reveal>
             ))}
           </div>
+
+          {/* Pagination */}
+          {totalPages > 1 && (
+            <nav className="mt-12 flex items-center justify-center gap-2" aria-label="Pagination">
+              {/* Previous button */}
+              {page > 1 ? (
+                <Link
+                  href={page === 2 ? "/resources" : `/resources?page=${page - 1}`}
+                  className="flex h-10 w-10 items-center justify-center rounded-xl border border-line bg-white text-navy transition-colors hover:border-gold/40 hover:text-gold"
+                  aria-label="Previous page"
+                >
+                  <ChevronLeft className="h-4 w-4" strokeWidth={2} />
+                </Link>
+              ) : (
+                <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-line/50 bg-white/50 text-muted/40">
+                  <ChevronLeft className="h-4 w-4" strokeWidth={2} />
+                </span>
+              )}
+
+              {/* Page numbers */}
+              {pageNumbers.map((num, idx) =>
+                num === "..." ? (
+                  <span key={`ellipsis-${idx}`} className="px-2 text-muted">
+                    ...
+                  </span>
+                ) : (
+                  <Link
+                    key={num}
+                    href={num === 1 ? "/resources" : `/resources?page=${num}`}
+                    className={`flex h-10 min-w-10 items-center justify-center rounded-xl border px-3 font-sans text-sm font-bold transition-colors ${
+                      num === page
+                        ? "border-gold bg-gold text-navy"
+                        : "border-line bg-white text-navy hover:border-gold/40 hover:text-gold"
+                    }`}
+                    aria-label={`Page ${num}`}
+                    aria-current={num === page ? "page" : undefined}
+                  >
+                    {num}
+                  </Link>
+                )
+              )}
+
+              {/* Next button */}
+              {page < totalPages ? (
+                <Link
+                  href={`/resources?page=${page + 1}`}
+                  className="flex h-10 w-10 items-center justify-center rounded-xl border border-line bg-white text-navy transition-colors hover:border-gold/40 hover:text-gold"
+                  aria-label="Next page"
+                >
+                  <ChevronRight className="h-4 w-4" strokeWidth={2} />
+                </Link>
+              ) : (
+                <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-line/50 bg-white/50 text-muted/40">
+                  <ChevronRight className="h-4 w-4" strokeWidth={2} />
+                </span>
+              )}
+            </nav>
+          )}
+
+          {/* Page info */}
+          {totalPages > 1 && (
+            <p className="mt-4 text-center font-sans text-[11px] font-bold uppercase tracking-wider text-muted">
+              Page {page} of {totalPages} · {articles.length} articles total
+            </p>
+          )}
         </div>
       </section>
 
