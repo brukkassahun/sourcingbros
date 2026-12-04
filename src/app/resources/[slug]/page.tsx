@@ -97,6 +97,20 @@ export default function ArticlePage({ params }: { params: { slug: string } }) {
       {/* Article body */}
       <article className="bg-cream">
         <div className="mx-auto max-w-3xl px-4 py-12 sm:px-6 sm:py-16">
+          {/* Table of Contents */}
+          {article.content.filter((b) => b.type === "h2").length >= 3 && (
+            <nav className="mb-10 rounded-2xl border border-line bg-white p-6">
+              <p className="mb-3 font-sans text-[11px] font-bold uppercase tracking-[0.16em] text-gold">Table of Contents</p>
+              <ol className="space-y-2">
+                {article.content.filter((b) => b.type === "h2").map((block, idx) => (
+                  <li key={idx} className="flex items-start gap-2">
+                    <span className="mt-0.5 font-display text-xs font-black text-navy/30">{idx + 1}.</span>
+                    <span className="text-sm font-medium leading-relaxed text-navy/70">{block.text}</span>
+                  </li>
+                ))}
+              </ol>
+            </nav>
+          )}
           <div className="prose-content">
             {article.content.map((block, i) => {
               switch (block.type) {
@@ -199,6 +213,20 @@ export default function ArticlePage({ params }: { params: { slug: string } }) {
                   return null;
               }
             })}
+          </div>
+
+          {/* Author Bio */}
+          <div className="mt-10 flex items-center gap-4 rounded-2xl border border-line bg-white p-5">
+            <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-navy-gradient text-lg font-black text-gold">
+              SB
+            </div>
+            <div>
+              <p className="font-display text-sm font-black text-navy">SourcingBros Team</p>
+              <p className="mt-0.5 text-xs leading-relaxed text-muted">
+                SourcingBros is a China-based sourcing agency helping global importers find reliable factories,
+                negotiate prices, and manage quality control. We walk factory floors so you don&apos;t have to.
+              </p>
+            </div>
           </div>
 
           {/* CTA */}

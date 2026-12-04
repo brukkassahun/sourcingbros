@@ -3,7 +3,7 @@ import Image from "next/image";
 import { ArrowRight, Clock } from "lucide-react";
 import { SEO } from "@/lib/seo";
 import { whatsappLink } from "@/lib/site";
-import { articles } from "@/lib/articles";
+import { articles, getCategories } from "@/lib/articles";
 import Reveal from "@/components/Reveal";
 import { BreadcrumbSchema } from "@/components/StructuredData";
 
@@ -60,6 +60,18 @@ export default function ResourcesPage() {
       {/* Articles grid */}
       <section className="bg-cream py-16 sm:py-24">
         <div className="mx-auto max-w-[1440px] px-4 sm:px-6">
+          {/* Category filters */}
+          <div className="mb-8 flex flex-wrap gap-2">
+            {getCategories().map((cat) => (
+              <span
+                key={cat}
+                className="rounded-full border border-line bg-white px-4 py-2 font-sans text-[11px] font-bold uppercase tracking-wider text-navy/70"
+              >
+                {cat}
+              </span>
+            ))}
+          </div>
+
           <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
             {articles.map((article, i) => (
               <Reveal key={article.slug} delay={(i % 3) * 100}>

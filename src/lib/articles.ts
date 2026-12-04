@@ -31,9 +31,20 @@ import { batch1 } from "@/lib/articles-data/batch1";
 import { batch2 } from "@/lib/articles-data/batch2";
 import { batch3 } from "@/lib/articles-data/batch3";
 import { batch4 } from "@/lib/articles-data/batch4";
+import { batch5 } from "@/lib/articles-data/batch5";
+import { batch6 } from "@/lib/articles-data/batch6";
 
-export const articles: Article[] = [...batch1, ...batch2, ...batch3, ...batch4];
+export const articles: Article[] = [...batch1, ...batch2, ...batch3, ...batch4, ...batch5, ...batch6];
 
 export function getArticleSlugs(): string[] {
   return articles.map((a) => a.slug);
+}
+
+export function getArticlesByCategory(category: string): Article[] {
+  return articles.filter((a) => a.category === category);
+}
+
+export function getCategories(): string[] {
+  const categories = new Set(articles.map((a) => a.category));
+  return Array.from(categories);
 }
