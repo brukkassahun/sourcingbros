@@ -16,6 +16,25 @@ const iconMap: Record<string, React.ElementType> = {
 export const metadata = {
   title: SEO.pages.howItWorks.title,
   description: SEO.pages.howItWorks.description,
+  alternates: { canonical: "/how-it-works" },
+  openGraph: {
+    title: SEO.pages.howItWorks.title,
+    description: SEO.pages.howItWorks.description,
+    url: `${SEO.organization.url}/how-it-works`,
+    images: [
+      {
+        url: "/og-image.png",
+        width: 1200,
+        height: 630,
+        alt: "How China Sourcing Works — SourcingBros",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image" as const,
+    title: SEO.pages.howItWorks.title,
+    description: SEO.pages.howItWorks.description,
+  },
 };
 
 export default function HowItWorksPage() {

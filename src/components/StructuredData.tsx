@@ -46,6 +46,19 @@ export function WebsiteSchema() {
     publisher: {
       "@type": "Organization",
       name: SEO.organization.name,
+      url: SEO.organization.url,
+      logo: {
+        "@type": "ImageObject",
+        url: SEO.organization.logo,
+      },
+    },
+    potentialAction: {
+      "@type": "SearchAction",
+      target: {
+        "@type": "EntryPoint",
+        urlTemplate: `${SEO.organization.url}/resources?q={search_term_string}`,
+      },
+      "query-input": "required name=search_term_string",
     },
   };
   return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />;

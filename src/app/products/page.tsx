@@ -16,6 +16,25 @@ const iconMap: Record<string, React.ElementType> = {
 export const metadata = {
   title: SEO.pages.products.title,
   description: SEO.pages.products.description,
+  alternates: { canonical: "/products" },
+  openGraph: {
+    title: SEO.pages.products.title,
+    description: SEO.pages.products.description,
+    url: `${SEO.organization.url}/products`,
+    images: [
+      {
+        url: "/og-image.png",
+        width: 1200,
+        height: 630,
+        alt: "What We Source from China — SourcingBros",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image" as const,
+    title: SEO.pages.products.title,
+    description: SEO.pages.products.description,
+  },
 };
 
 export default function ProductsPage() {

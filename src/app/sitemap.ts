@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { SEO } from "@/lib/seo";
+import { articles } from "@/lib/articles";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = SEO.organization.url;
@@ -16,10 +17,20 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: "/resources", priority: 0.8, changeFrequency: "weekly" as const },
   ];
 
-  return staticPages.map((page) => ({
+  const staticEntries = staticPages.map((page) => ({
     url: `${baseUrl}${page.url}`,
     lastModified,
     changeFrequency: page.changeFrequency,
     priority: page.priority,
   }));
+
+  // Dynamic article pages from resources
+  const articleEntries = articles.map((article) => ({
+    url: `${baseUrl}/resources/${article.slug}`,
+    lastModified,
+    changeFrequency: "monthly" as const,
+    priority: 0.6,
+  }));
+
+  return [...staticEntries, ...articleEntries];
 }

@@ -20,13 +20,14 @@ export const SEO = {
     },
     contactPoint: {
       type: "ContactPoint",
-      telephone: "+86-153-6580-6070",
+      telephone: "+86-133-8026-2534",
       contactType: "customer service",
       areaServed: ["Africa", "Middle East", "Southeast Asia", "Europe", "Americas"],
       availableLanguage: ["English"],
     },
     sameAs: [
-      "https://wa.me/8615365806070",
+      "https://wa.me/8613380262534",
+      "https://sourcingbros.com",
     ],
   },
   keywords: {

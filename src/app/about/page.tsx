@@ -8,6 +8,25 @@ import Reveal from "@/components/Reveal";
 export const metadata = {
   title: SEO.pages.about.title,
   description: SEO.pages.about.description,
+  alternates: { canonical: "/about" },
+  openGraph: {
+    title: SEO.pages.about.title,
+    description: SEO.pages.about.description,
+    url: `${SEO.organization.url}/about`,
+    images: [
+      {
+        url: "/og-image.png",
+        width: 1200,
+        height: 630,
+        alt: "About SourcingBros — China Sourcing Agent",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image" as const,
+    title: SEO.pages.about.title,
+    description: SEO.pages.about.description,
+  },
 };
 
 export default function AboutPage() {

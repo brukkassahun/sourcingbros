@@ -24,6 +24,14 @@ export const metadata = {
     title: SEO.pages.home.title,
     description: SEO.pages.home.description,
     url: SEO.organization.url,
+    images: [
+      {
+        url: "/og-image.png",
+        width: 1200,
+        height: 630,
+        alt: "SourcingBros — China Sourcing Agent for Factory Direct Products",
+      },
+    ],
   },
 };
 

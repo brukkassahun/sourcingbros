@@ -7,6 +7,25 @@ import Reveal from "@/components/Reveal";
 export const metadata = {
   title: SEO.pages.faq.title,
   description: SEO.pages.faq.description,
+  alternates: { canonical: "/faq" },
+  openGraph: {
+    title: SEO.pages.faq.title,
+    description: SEO.pages.faq.description,
+    url: `${SEO.organization.url}/faq`,
+    images: [
+      {
+        url: "/og-image.png",
+        width: 1200,
+        height: 630,
+        alt: "China Sourcing FAQ — SourcingBros",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image" as const,
+    title: SEO.pages.faq.title,
+    description: SEO.pages.faq.description,
+  },
 };
 
 export default function FAQPage() {

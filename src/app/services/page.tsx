@@ -21,6 +21,19 @@ export const metadata = {
     title: SEO.pages.services.title,
     description: SEO.pages.services.description,
     url: `${SEO.organization.url}/services`,
+    images: [
+      {
+        url: "/og-image.png",
+        width: 1200,
+        height: 630,
+        alt: "Sourcing Services in China — SourcingBros",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image" as const,
+    title: SEO.pages.services.title,
+    description: SEO.pages.services.description,
   },
 };
 

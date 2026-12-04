@@ -15,6 +15,19 @@ export const metadata = {
     title: SEO.pages.resources.title,
     description: SEO.pages.resources.description,
     url: `${SEO.organization.url}/resources`,
+    images: [
+      {
+        url: "/og-image.png",
+        width: 1200,
+        height: 630,
+        alt: "China Sourcing Guides & Resources — SourcingBros",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image" as const,
+    title: SEO.pages.resources.title,
+    description: SEO.pages.resources.description,
   },
 };
 

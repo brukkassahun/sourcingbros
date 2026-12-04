@@ -1,0 +1,21 @@
+{
+  "name": "SourcingBros \u2014 China Sourcing Agent",
+  "short_name": "SourcingBros",
+  "description": "Professional China sourcing agent connecting global buyers directly to verified Chinese factories.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0f1b2d",
+  "theme_color": "#0f1b2d",
+  "icons": [
+    {
+      "src": "/logo.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    },
+    {
+      "src": "/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    }
+  ]
+}
