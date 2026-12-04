@@ -170,7 +170,7 @@ export const batch6: Article[] = [
       "China emissions peak 2030",
     ],
     heroImage:
-      "https://images.unsplash.com/photo-1473341304170-971dccb5ace1?w=1200&h=630&fit=crop",
+      "https://images.unsplash.com/photo-1509391366360-2e959784a276?w=1200&h=630&fit=crop",
     heroAlt: "Solar panels and wind turbines in China representing green energy transition",
     content: [
       {
@@ -454,7 +454,7 @@ export const batch6: Article[] = [
       "China trade policy importers",
     ],
     heroImage:
-      "https://images.unsplash.com/photo-1599358881199-d9a1f42f5e3c?w=1200&h=630&fit=crop",
+      "https://images.unsplash.com/photo-1545893835-abaa50cbe628?w=1200&h=630&fit=crop",
     heroAlt: "Shanghai skyline representing China's economic transformation",
     content: [
       {

@@ -156,7 +156,7 @@ export const batch5: Article[] = [
       "China shipping terms explained",
     ],
     heroImage:
-      "https://images.unsplash.com/photo-1494412651409-8963ce793532?w=1200&h=630&fit=crop",
+      "https://images.unsplash.com/photo-1605281317010-fe5ffe798166?w=1200&h=630&fit=crop",
     heroAlt: "Container ship at a Chinese port with cranes loading cargo",
     content: [
       {
